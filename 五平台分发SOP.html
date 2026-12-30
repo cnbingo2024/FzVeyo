@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一次上传 · 五平台分发 SOP</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    width:1400px;background:#0E1116;color:#E8ECF3;
+    font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    padding:52px 56px 46px;
+  }
+  .hd{border-bottom:2px solid #232B38;padding-bottom:22px;margin-bottom:34px;}
+  .hd h1{font-size:44px;letter-spacing:1px;}
+  .hd h1 span{color:#FE2C55;}
+  .hd p{margin-top:12px;font-size:17px;color:#8A94A6;line-height:1.7;}
+  .tagrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .tag{font-size:13px;padding:6px 14px;border-radius:20px;background:#1B2230;color:#9FB0C8;border:1px solid #232B38;}
+
+  .lane{display:flex;gap:18px;align-items:stretch;margin-bottom:16px;}
+  .no{
+    width:52px;flex:none;display:flex;flex-direction:column;align-items:center;
+    padding-top:14px;
+  }
+  .no b{
+    width:40px;height:40px;border-radius:12px;background:#FE2C55;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+  }
+  .no i{flex:1;width:2px;background:#232B38;margin-top:8px;}
+
+  .box{
+    flex:1;background:#161B24;border:1px solid #232B38;border-radius:14px;
+    padding:18px 22px;
+  }
+  .box h2{font-size:21px;display:flex;align-items:center;gap:10px;}
+  .box h2 em{
+    font-style:normal;font-size:12px;font-weight:400;padding:3px 10px;border-radius:6px;
+    background:#232B38;color:#9FB0C8;
+  }
+  .box p{margin-top:9px;font-size:15px;line-height:1.75;color:#9FB0C8;}
+  .box ul{margin-top:8px;padding-left:20px;}
+  .box li{font-size:15px;line-height:1.85;color:#9FB0C8;}
+  .box li b{color:#E8ECF3;}
+
+  .flow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .step{
+    flex:1;min-width:120px;background:#1B2230;border:1px solid #2A3444;border-radius:10px;
+    padding:11px 12px;font-size:13.5px;color:#C3CCDA;text-align:center;position:relative;
+  }
+  .step b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px;}
+
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px;}
+  .pf{background:#1B2230;border-radius:11px;padding:13px;border-top:3px solid #FE2C55;}
+  .pf b{font-size:15px;display:block;}
+  .pf span{display:block;font-size:12.5px;color:#8A94A6;margin-top:6px;line-height:1.6;}
+
+  .warn{background:#241820;border:1px solid #4A2430;border-radius:12px;padding:16px 20px;margin-top:12px;}
+  .warn h3{font-size:16px;color:#FF8095;}
+  .warn ul{margin-top:8px;padding-left:20px;}
+  .warn li{font-size:14.5px;line-height:1.85;color:#C9A9B2;}
+
+  .ft{
+    margin-top:30px;padding-top:18px;border-top:1px solid #232B38;
+    display:flex;justify-content:space-between;font-size:13px;color:#5A6577;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hd">
+    <h1>一次上传 <span>→</span> 五平台分发 SOP</h1>
+    <p>一条视频，五个平台。母版统一生产、抖音首发跑数据、再错峰分发其余四站，每站换封面换标题，避免被判搬运。</p>
+    <div class="tagrow">
+      <div class="tag">母版只做一份</div>
+      <div class="tag">抖音首发 2–4 小时后再分发</div>
+      <div class="tag">每站一份独立封面</div>
+      <div class="tag">24h 数据回收</div>
+      <div class="tag">防搬运五件套</div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <div class="lane">
+    <div class="no"><b>1</b><i></i></div>
+    <div class="box">
+      <h2>母版素材准备 <em>只做一次</em></h2>
+      <p>所有平台共用同一套母版，避免重复导出导致画质与字幕不一致。</p>
+      <div class="grid5">
+        <div class="pf" style="border-top-color:#00C2A8"><b>竖版 1080×1920</b><span>抖音 / 视频号 / 快手 主用</span></div>
+        <div class="pf" style="border-top-color:#FF2442"><b>竖版 3:4 或 1:1</b><span>小红书封面友好</span></div>
+        <div class="pf" style="border-top-color:#00A1D6"><b>横版 1920×1080</b><span>B站投稿首选</span></div>
+        <div class="pf" style="border-top-color:#7B61FF"><b>字幕烧死 + SRT</b><span>字幕压进画面，另存外挂字幕</span></div>
+        <div class="pf" style="border-top-color:#E8552D"><b>封面 5 张</b><span>每平台一张，尺寸对准各自规格</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="lane">
+    <div class="no"><b>2</b><i></i></div>
+    <div class="box">
+      <h2>抖音首发 <em>跑冷启动</em></h2>
+      <p>抖音权重最看前 2 小时数据，先发这里拿初始推荐，再决定其余平台是否加投。</p>
+      <div class="flow">
+        <div class="step"><b>① 上传</b>creator.douyin.com 选竖版母版</div>
+        <div class="step"><b>② 标题</b>前 12 字放钩子，带 1–2 个话题</div>
+        <div class="step"><b>③ 封面</b>选竖版高清封面，避开文字遮挡</div>
+        <div class="step"><b>④ 发布</b>选流量高峰时段（12–13 / 19–22 点）</div>
+        <div class="step"><b>⑤ 守 2h</b>回评、看 5 秒完播，决定是否追加</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="lane">
+    <div class="no"><b>3</b><i></i></div>
+    <div class="box">
+      <h2>错峰分发三平台 <em>视频号 / 小红书 / 快手</em></h2>
+      <p>首发 2–4 小时后并行分发。三个平台可以同一时段发，但标题与封面必须改，不要原文照搬。</p>
+      <div class="grid5" style="grid-template-columns:repeat(3,1fr)">
+        <div class="pf" style="border-top-color:#07C160"><b>微信视频号</b><span>更吃「熟人推荐」，标题偏生活化、口语化；结尾引导点赞在看。</span></div>
+        <div class="pf" style="border-top-color:#FF2442"><b>小红书</b><span>封面决定点击，用大字标题封面；正文写成分点笔记，带 3–5 个标签。</span></div>
+        <div class="pf" style="border-top-color:#FF5000"><b>快手</b><span>老铁文化，标题直给利益点；评论区互动权重高，发布后主动回评。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="lane">
+    <div class="no"><b>4</b><i></i></div>
+    <div class="box">
+      <h2>B站投稿 <em>最后投</em></h2>
+      <p>B站审核与冷启动更慢，放在最后发，用横版母版 + 完整标题，分区选准。</p>
+      <div class="flow">
+        <div class="step"><b>① 横版母版</b>1080P 以上，码率别压太狠</div>
+        <div class="step"><b>② 分区</b>选最贴内容的分区，别乱填</div>
+        <div class="step"><b>③ 简介</b>3 行内说清看点，加时间轴</div>
+        <div class="step"><b>④ 标签</b>3–5 个精准标签</div>
+        <div class="step"><b>⑤ 封面</b>横版 16:9，标题字不超 8 字</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="lane">
+    <div class="no"><b>5</b><i></i></div>
+    <div class="box">
+      <h2>24 小时数据回收 <em>决定下一条</em></h2>
+      <p>五个平台各记一行：播放 / 完播 / 涨粉 / 评论关键词。跑得动的题材，48 小时内做续集。</p>
+      <div class="flow">
+        <div class="step"><b>看完播率</b>低于 25% → 前 3 秒重做</div>
+        <div class="step"><b>看互动率</b>评论少 → 结尾加提问</div>
+        <div class="step"><b>看涨粉</b>有播放没粉 → 加强人设记忆点</div>
+        <div class="step"><b>看平台差</b>哪站最好，就加投哪站</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="lane">
+    <div class="no"><b>6</b></div>
+    <div class="box">
+      <h2>防搬运五件套 <em>每站都要过一遍</em></h2>
+      <div class="warn">
+        <h3>不做的后果：限流、判定搬运、收益清零</h3>
+        <ul>
+          <li><b>换封面</b>：一平台一封面，不要五个平台同一张图。</li>
+          <li><b>改标题</b>：至少改 60% 措辞，别复制粘贴。</li>
+          <li><b>改开头</b>：换前 3 秒的镜头或口播，破同源指纹。</li>
+          <li><b>改描述</b>：简介、话题、标签各平台重写。</li>
+          <li><b>错时间</b>：不要五平台同一分钟连发，间隔至少 30 分钟。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span>快捷发布视频 · 发布流程说明</span>
+    <span>母版一次成型 → 抖音首发 → 错峰分发 → B站收尾 → 24h 复盘</span>
+  </div>
+
+</body>
+</html>

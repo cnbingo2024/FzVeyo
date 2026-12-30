@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self';">
+  <title>视频发布工具 FzVeyo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 顶部：标签页 + 工具栏 -->
+  <div id="chrome">
+    <div id="tabbar">
+      <div id="tabs"></div>
+      <div id="newtab" title="打开「首页」软件中心（Ctrl+T）">＋</div>
+      <div class="brand-mini">FzVeyo <span id="mini-ver">v—</span></div>
+    </div>
+
+    <div id="toolbar">
+      <button class="tb" id="btn-back"    title="后退（Alt+←）">←</button>
+      <button class="tb" id="btn-fwd"     title="前进（Alt+→）">→</button>
+      <button class="tb" id="btn-reload"  title="刷新（Ctrl+R）">⟳</button>
+      <button class="tb" id="btn-home"    title="回到「发布」页">⌂</button>
+      <input id="addr" spellcheck="false" placeholder="输入网址后回车">
+      <button class="tb accent" id="btn-openall" title="同时打开 5 个发布页">全部打开</button>
+    </div>
+    <div id="progress"><i></i></div>
+    <!-- 下载提示条 -->
+    <div id="dlbar">
+      <div class="dl-head">
+        <b>下载</b>
+        <span id="dl-count">0 项</span>
+        <span class="dl-hint">文件默认存到「下载」文件夹</span>
+        <button id="dl-clear" class="dl-x" title="清空列表">清空</button>
+      </div>
+      <div id="dl-list"></div>
+    </div>
+  </div>
+
+  <!-- 页面容器 -->
+  <div id="views">
+
+    <!-- ============ 发布页 ============ -->
+    <div id="publish-view" class="view">
+      <div class="home-head">
+        <div>
+          <h1>视频发布工具 <span class="en">FzVeyo</span></h1>
+          <p class="sub">一次上传 → 五平台分发 · 点「打开」在软件内新标签页里直接操作</p>
+        </div>
+        <div class="badge">登录一次，下次免登录 · <b id="ver-publish">v—</b></div>
+      </div>
+
+      <div id="cards"></div>
+
+      <div class="actions">
+        <button id="btn-all">一键全部打开（5 个标签页）</button>
+        <button id="btn-clear" class="ghost" title="清空本机保存的登录状态">清除登录</button>
+      </div>
+
+      <div class="foot">
+        <span id="status">准备就绪 · 快捷键 Ctrl+T 打开首页，Ctrl+W 关闭，Ctrl+R 刷新</span>
+        <span class="dim">
+          登录状态保存在本机，重启软件无需重新扫码 ·
+          <a href="#" class="fb-link" data-fb="suggest">反馈 / 提需求</a>
+        </span>
+      </div>
+
+      <!-- 发布流程说明 -->
+      <section id="sop">
+        <div class="sop-head">
+          <h2>发布流程说明</h2>
+          <span class="sop-hint">点击缩略图放大查看 · 也可按 Esc 关闭</span>
+        </div>
+        <p class="sop-desc">
+          一次上传 → 五平台分发：先备好一套母版素材，抖音首发跑冷启动，2–4 小时后并行分发视频号 / 小红书 / 快手，
+          B站最后投；每站换封面、换标题，避免被判搬运。
+        </p>
+        <figure class="sop-thumb" id="sop-thumb" title="点击放大">
+          <img src="assets/sop.png" alt="一次上传五平台分发流程图">
+          <figcaption>点击放大查看完整流程图</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- ============ 首页（视频 / AI 软件中心） ============ -->
+    <div id="software-view" class="view">
+      <div class="home-head">
+        <div>
+          <h1>软件中心</h1>
+          <p class="sub">拍摄 / 音频 / 剪辑 / 直播 / AI 工具一站备齐 · 已安装的直接打开，没装的带你到官方入口</p>
+        </div>
+        <div class="badge" id="detect-badge">正在检测本机软件…</div>
+      </div>
+      <div class="hub-tools">
+        <button class="ghost small" id="btn-redetect">重新检测</button>
+        <span class="dim" id="hub-status">绿色圆点＝本机已安装，灰色＝未检测到，蓝色＝网页版工具</span>
+      </div>
+      <div id="hub"></div>
+    </div>
+  </div>
+
+  <!-- 流程图放大层 -->
+  <div id="lightbox">
+    <div class="lb-bar">
+      <span class="lb-title">发布流程说明 · 一次上传 → 五平台分发</span>
+      <div class="lb-tools">
+        <button id="lb-out" title="缩小">－</button>
+        <button id="lb-fit" title="适应窗口">适应</button>
+        <button id="lb-in" title="放大">＋</button>
+        <button id="lb-close" title="关闭（Esc）">✕</button>
+      </div>
+    </div>
+    <div class="lb-scroll" id="lb-scroll">
+      <img id="lb-img" src="assets/sop.png" alt="一次上传五平台分发流程图">
+    </div>
+  </div>
+
+  <!-- ============ 关于我们（发布后面的标签页） ============ -->
+  <div id="about-view" class="view">
+    <div class="about-wrap">
+      <div class="ab-card">
+        <div class="ab-head">
+          <div class="ab-logo"><img src="assets/icon-64.png" alt="FzVeyo"></div>
+          <div class="ab-headtxt">
+            <div class="ab-title">视频发布工具 <span>FzVeyo</span></div>
+            <div class="ab-sub">一次上传 · 五平台分发 · 视频 / AI 工具一站直达</div>
+          </div>
+          <div class="ab-ver">当前版本 <b id="ab-ver">v—</b></div>
+        </div>
+
+        <div class="ab-body">
+          <p class="ab-p">
+            飞卓（FeiZhuo）是面向内容创作者的一套效率工具。FzVeyo 把抖音、微信视频号、小红书、快手、B站
+            五个平台的创作后台收进同一个窗口：素材准备一次，五个标签页并行上传，登录一次之后不用反复扫码。
+          </p>
+          <p class="ab-p">
+            软件中心另外收了口播 / 录屏、音频、剪辑、直播，以及国内外主流 AI 工具，点开即用，
+            让「拍 — 剪 — 播 — 发」不用在十几个浏览器书签里翻。
+          </p>
+
+          <div class="ab-grid">
+            <div><span>产品名称</span><b>视频发布工具 FzVeyo</b></div>
+            <div><span>当前版本</span><b id="ab-ver2">v—</b></div>
+            <div><span>运行内核</span><b id="ab-kernel">—</b></div>
+            <div><span>系统环境</span><b id="ab-platform">—</b></div>
+            <div class="wide"><span>数据目录</span><b id="ab-userdata" class="mono">—</b></div>
+            <div class="wide"><span>程序目录</span><b id="ab-appdir" class="mono">—</b></div>
+          </div>
+
+          <div class="ab-update">
+            <div class="up-head">
+              <b>在线更新</b>
+              <span id="up-state" class="up-state">未检查</span>
+            </div>
+            <div class="up-row">
+              <button id="btn-checkup" class="ghost small">检查更新</button>
+              <button id="btn-site" class="ghost small">打开官网</button>
+            </div>
+            <div id="up-notes" class="up-notes"></div>
+          </div>
+
+          <div class="ab-fb">
+            <div class="up-head">
+              <b>软件反馈</b>
+              <span class="dim">在浏览器里打开，自动选中本软件</span>
+            </div>
+            <div class="up-row">
+              <button class="ghost small" data-fb="suggest">提个建议</button>
+              <button class="ghost small" data-fb="feature">我需要一个功能</button>
+              <button class="ghost small" data-fb="bug">遇到问题</button>
+            </div>
+          </div>
+
+          <p class="ab-tip">
+            说明：本工具调用的是各平台官方网页版创作后台，不是第三方破解客户端；上传、填标题、点发布都由你在对应标签页里完成。
+          </p>
+        </div>
+
+        <div class="ab-foot">
+          <span>© 2026 飞卓 FeiZhuo · 仅供个人与团队创作使用</span>
+          <span id="ab-brand">FzVeyo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

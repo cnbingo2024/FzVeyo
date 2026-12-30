@@ -1,0 +1,56 @@
+FzVeyo 独立站 + 工具站接入说明
+================================================================
+
+一、这个目录是什么
+  site\                  FzVeyo 产品独立站（纯静态，无后台、无数据库、无 PHP）
+    index.html           首页（功能 / 界面 / 平台 / 软件中心 / 更新日志 / 下载）
+    style.css            样式（深色主题，红色主色）
+    version.json         在线更新用：客户端读它比对版本号
+    assets\              截图与图标
+    download\            放安装包（现在为空，见第四节）
+
+二、独立站怎么上线（两种，任选）
+  A. 直接挂到工具站子目录（推荐，和工具站同域，省一个域名）
+     把 site\ 里所有文件上传到：
+       /www/wwwroot/80pm/site/public/fzveyo/
+     访问地址：https://www.80pm.com/fzveyo/
+     注意：80pm.com 的 / 是反代到 127.0.0.1:3001 的，所以 nginx 里要给 /fzveyo/ 单独放行静态：
+       location ^~ /fzveyo/ {
+           alias /www/wwwroot/80pm/site/public/fzveyo/;
+           index index.html;
+           try_files $uri $uri/ /fzveyo/index.html;
+       }
+     这段加在 80 和 443 两个 server 块里（宝塔：网站 → 设置 → 配置文件）。
+
+  B. 单独一个子域名（如 fz.80pm.com）
+     新建站点，根目录指向 site\ 上传后的目录，伪静态选「静态」即可。
+
+三、工具站里怎么加入口
+  1. 工具站首页导航加一条：飞卓视频发布工具 FzVeyo → https://www.80pm.com/fzveyo/
+  2. 工具站卡片区加一张卡（标题 / 一句话 / 图标），点击跳 /fzveyo/
+  3. 需要的话我按工具站现有卡的样式写一份对应 HTML，替换进去即可
+
+四、在线更新的目录约定
+  客户端 app\update.json 的 feed 填：
+    https://www.80pm.com/fzveyo/version.json
+  version.json 里的 url 指向安装包直链，例如：
+    https://www.80pm.com/fzveyo/download/FzVeyo-2.2.0.zip
+  发新版流程：
+    1. 打包新的 FzVeyo-<版本>.zip，上传到 /fzveyo/download/
+    2. 改 /fzveyo/version.json：version、date、notes、url
+    3. 客户端下次启动会自动发现新版本，「关于」按钮变「有新版本」
+  更新包格式：zip（解压后自动覆盖程序目录并重启）或 exe / msi（拉起安装程序）
+
+五、服务器上需要动的东西（清单）
+  [ ] 静态目录 /www/wwwroot/80pm/site/public/fzveyo/（上传 site\ 内容）
+  [ ] nginx 加 location ^~ /fzveyo/（80 与 443 各一段）
+  [ ] 证书：沿用 80pm.com 现有证书，不需要单独申请
+  [ ] 安装包目录 /fzveyo/download/（上传 zip）
+  [ ] 工具站首页加入口链接 / 卡片
+  [ ] 客户端 update.json 的 feed 改成上面地址（我可以改）
+
+六、现在还差什么
+  1. 安装包：需要把 app\ 目录打成 FzVeyo-2.2.0.zip（含 node_modules），我可以直接在这台电脑上打包
+  2. 服务器权限：当前电脑上没有 80pm.com 的 SSH/宝塔登录凭据，无法直接上传；
+     给我一个可用的 SSH（IP + 端口 + 账号 + 密码或密钥），我可以把这些步骤全部做完并自测
+     如果不方便给，就按第二节手动上传，目录结构和 nginx 片段已在上面对齐
