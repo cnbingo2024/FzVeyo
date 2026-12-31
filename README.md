@@ -4,7 +4,7 @@
 
 - 技术栈：Electron 45 + 原生 HTML/CSS/JS（渲染层无框架），内嵌 `<webview>` 分区持久化登录态
 - 平台：Windows 10 / 11 x64（绿色免安装，解压双击 `Start-FzVeyo.bat`）
-- 当前版本：**2.6.0**，安装包约 161 MB
+- 当前版本：**2.6.1**，安装包约 161 MB
 
 ## 功能
 
@@ -31,7 +31,7 @@
 ## 下载
 
 - 官网：https://tools.80pm.com/fzveyo/
-- Release：见本仓库 Releases 的 `v2.6.0`（`FzVeyo-2.6.0.zip`，与官网同一份包）
+- Release：见本仓库 Releases 的 `v2.6.1`（`FzVeyo-2.6.1.zip`，与官网同一份包）
 
 解压后双击 `Start-FzVeyo.bat`；想固定入口可把 `app\node_modules\electron\dist\electron.exe` 建快捷方式，参数填 `"<解压目录>\app"`。
 

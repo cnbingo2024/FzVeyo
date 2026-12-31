@@ -591,6 +591,7 @@ const detectBadge = $('detect-badge');
 
 let tabs = [];
 let activeTab = null;
+let lastTab = null; // 上一个激活的页签，关闭「关于我们」时回到它
 let seq = 0;
 let openingAll = false;
 let detectMap = {};
@@ -911,7 +912,8 @@ function renderTabs() {
     label.textContent = t.loading ? '加载中… ' + t.title : t.title;
     el.appendChild(label);
 
-    if (!t.special) {
+    // 首页 / 发布是常驻页签，不给关闭；「关于我们」可以关掉，从首页的入口再打开
+    if (!t.special || t.kind === 'about') {
       const x = document.createElement('span');
       x.className = 'x';
       x.textContent = '×';
@@ -1049,6 +1051,7 @@ function safeUrl(wv) {
 }
 
 function activate(tab) {
+  if (activeTab && activeTab !== tab) lastTab = activeTab; // 记住来路，关闭时回到这里
   activeTab = tab;
   tabs.forEach((t) => t.view.classList.toggle('active', t === tab));
   renderTabs();
@@ -1067,13 +1070,20 @@ function activate(tab) {
 }
 
 function closeTab(tab) {
-  if (!tab || tab.special) return;
+  if (!tab) return;
+  if (tab.special && tab.kind !== 'about') return; // 首页 / 发布 常驻
   const idx = tabs.indexOf(tab);
+  if (idx < 0) return;
   tabs.splice(idx, 1);
-  tab.view.remove();
+  if (!tab.special) {
+    tab.view.remove();
+  } else {
+    tab.view.classList.remove('active'); // 常驻 DOM（静态页），只摘掉激活态
+  }
   if (activeTab === tab) {
-    const next = tabs[Math.max(0, idx - 1)];
-    activate(next || tabs[0]);
+    // 先回上一个来路页（从首页点「关于我们」就回首页），否则回左邻居
+    const back = lastTab && lastTab !== tab && tabs.includes(lastTab) ? lastTab : null;
+    activate(back || tabs[Math.max(0, idx - 1)] || tabs[0]);
   } else {
     renderTabs();
   }
@@ -1343,6 +1353,19 @@ async function boot() {
   if (window.api.onOpenAbout) {
     window.api.onOpenAbout(() => activate(specialTab('about')));
   }
+
+  // 关于我们可关闭：页内「关闭」按钮、首页入口、Esc 键，三条路都能走
+  const closeAbout = () => {
+    const t = tabs.find((x) => x.kind === 'about');
+    if (t) closeTab(t);
+  };
+  $('ab-close').addEventListener('click', closeAbout);
+  $('btn-about-open').addEventListener('click', () => activate(specialTab('about')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (lightbox.classList.contains('open')) return; // 放大层自己处理 Esc
+    if (activeTab && activeTab.kind === 'about') closeAbout();
+  });
 
   // 软件反馈（统一走工具站反馈页，自动选中本产品）
   document.addEventListener('click', (e) => {

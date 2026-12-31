@@ -295,6 +295,10 @@ function createWindow() {  win = new BrowserWindow({
       hub: "document.querySelectorAll('.tab')[0].click()",
       aitools: "document.querySelectorAll('.tab')[0].click(1)",
       about: "document.querySelectorAll('.tab')[2].click()",
+      aboutx: "document.querySelectorAll('.tab')[2].click();document.querySelectorAll('.tab')[2].querySelector('.x').click();",
+      abouthub: "document.querySelectorAll('.tab')[0].click();document.getElementById('btn-about-open').click();",
+      abouthubclose: "document.querySelectorAll('.tab')[0].click();document.getElementById('btn-about-open').click();document.getElementById('ab-close').click();",
+      aboutesc: "document.querySelectorAll('.tab')[2].click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));",
       dl: 'window.__qkFakeDl && window.__qkFakeDl()',
     };
     win.webContents.once('did-finish-load', () => {

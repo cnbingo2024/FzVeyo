@@ -1,12 +1,12 @@
 {
-  "feed": "https://tools.80pm.com/fzveyo/version.json",
-  "_说明": "在线更新配置。feed 指向站点上的 version.json，url 为更新包直链（.zip / .exe / .msi），page 为版本说明页。",
-  "page": "https://tools.80pm.com/fzveyo/",
   "_version.json 示例": {
     "version": "2.2.0",
     "date": "2026-12-17",
     "notes": "新增 XXX；修复 XXX",
     "url": "https://tools.80pm.com/fzveyo/download/FzVeyo-2.2.0.zip",
     "page": "https://tools.80pm.com/fzveyo/"
-  }
+  },
+  "feed": "https://tools.80pm.com/fzveyo/version.json",
+  "page": "https://tools.80pm.com/fzveyo/",
+  "_说明": "在线更新配置。feed 指向站点上的 version.json，url 为更新包直链（.zip / .exe / .msi），page 为版本说明页。"
 }

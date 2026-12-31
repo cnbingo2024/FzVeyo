@@ -1,7 +1,7 @@
 {
   "name": "fz-veyo",
   "productName": "FzVeyo",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "视频发布工具 FzVeyo · 五平台发布入口 + 视频与AI软件中心 + 在线更新",
   "main": "main.js",
   "author": "飞卓 FeiZhuo",
